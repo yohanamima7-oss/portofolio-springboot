@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="'Portofolio - ' + ${profile.nama()}">Portofolio</title>
+    <meta name="description" content="Portofolio mahasiswa Teknologi Rekayasa Perangkat Lunak: aplikasi web, database, desain, dan fotografi.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Caveat:wght@600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+<nav class="nav">
+    <div class="wrap">
+        <a class="brand" href="#profil" th:text="${profile.nama()}">Nama</a>
+        <button class="burger" id="burger" aria-expanded="false" aria-controls="menu">Menu</button>
+        <ul id="menu">
+            <li><a href="#profil">Profil</a></li>
+            <li><a href="#pendidikan">Pendidikan</a></li>
+            <li><a href="#keahlian">Keahlian</a></li>
+            <li><a href="#proyek">Proyek</a></li>
+            <li><a href="#kontak">Kontak</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- PROFIL -->
+<header id="profil" class="hero">
+    <div class="wrap">
+        <div>
+            <h1 th:text="${profile.nama()}">Nama Lengkap</h1>
+            <div class="facts">
+                <span>NIM <b th:text="${profile.nim()}">NIM</b></span>
+                <span th:text="${profile.programStudi()}">Program Studi</span>
+            </div>
+            <p class="desc" th:text="${profile.deskripsi()}">Deskripsi</p>
+            <div class="cta">
+                <a class="btn" th:href="${profile.github()}" target="_blank" rel="noopener">Lihat GitHub</a>
+                <a class="btn alt" href="#kontak">Kirim pesan</a>
+            </div>
+        </div>
+        <div class="photo">
+            <span class="sticker s1">Desain grafis</span>
+            <span class="sticker s2">Fotografi</span>
+            <span class="sticker s3">Database</span>
+            <span class="sticker s4">Aplikasi web</span>
+            <figure class="polaroid">
+                <img th:src="@{${profile.foto()}}" th:alt="'Foto ' + ${profile.nama()}">
+                <figcaption th:text="${profile.nama()}">Nama</figcaption>
+            </figure>
+        </div>
+    </div>
+</header>
+
+<!-- PENDIDIKAN -->
+<section id="pendidikan" class="section edu">
+    <div class="wrap">
+        <div>
+            <h2 class="sec-title">Pendidikan</h2>
+            <p class="sec-note">Dari bangku SMK sampai belajar membuat perangkat lunak.</p>
+        </div>
+        <ul class="timeline">
+            <li th:each="e : ${educations}">
+                <h3 th:text="${e.institusi()}">Institusi</h3>
+                <div th:text="${e.jurusan()}">Jurusan</div>
+                <span class="when" th:text="${e.periode()}">Periode</span>
+            </li>
+        </ul>
+    </div>
+</section>
+
+<!-- KEAHLIAN -->
+<section id="keahlian" class="section skills">
+    <div class="wrap">
+        <div>
+            <h2 class="sec-title">Keahlian</h2>
+            <p class="sec-note">Setiap penggeser menunjukkan tingkat penguasaan saya saat ini.</p>
+        </div>
+        <div class="panel">
+            <h3>Penyesuaian keahlian</h3>
+            <div class="slider" th:each="s : ${skills}" th:style="'--lvl:' + ${s.level()}">
+                <div class="row">
+                    <span class="name" th:text="${s.nama()}">Skill</span>
+                    <span class="val" th:text="${s.level()} + ' / 100 &middot; ' + (${s.level() ge 80} ? 'Mahir' : (${s.level() ge 50} ? 'Menengah' : 'Dasar'))">0</span>
+                </div>
+                <div class="track"><div class="fill"></div></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PROYEK -->
+<section id="proyek" class="section">
+    <div class="wrap">
+        <h2 class="sec-title">Proyek</h2>
+        <p class="sec-note">Geser ke samping untuk melihat semua proyek.</p>
+        <div class="film">
+            <div class="strip" tabindex="0" aria-label="Daftar proyek">
+                <article class="frame" th:each="p : ${projects}">
+                    <div class="shot" th:text="${#strings.substring(p.judul(), 0, 1)}">P</div>
+                    <div class="body">
+                        <h3 th:text="${p.judul()}">Judul</h3>
+                        <p th:text="${p.deskripsi()}">Deskripsi</p>
+                        <div class="pills">
+                            <span th:each="t : ${#strings.listSplit(p.teknologi(), ',')}" th:text="${#strings.trim(t)}">Tech</span>
+                        </div>
+                        <a class="json" th:href="@{/api/projects/{id}(id=${p.id()})}" target="_blank">Lihat data JSON</a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- KONTAK -->
+<section id="kontak" class="section contact">
+    <div class="wrap">
+        <div>
+            <h2 class="sec-title">Punya ide atau pertanyaan?</h2>
+            <p>Kirim pesan lewat formulir, atau hubungi saya langsung.</p>
+            <a class="big" th:href="'mailto:' + ${profile.email()}"><small>Email</small><span th:text="${profile.email()}">email</span></a>
+            <a class="big" th:href="${profile.github()}" target="_blank" rel="noopener"><small>GitHub</small><span th:text="${profile.github()}">github</span></a>
+        </div>
+        <div class="card">
+            <div id="alertBox" aria-live="polite"></div>
+            <form id="formKontak" novalidate>
+                <div class="field">
+                    <label for="nama">Nama</label>
+                    <input id="nama" name="nama" autocomplete="name">
+                    <p class="err"></p>
+                </div>
+                <div class="field">
+                    <label for="email">Email</label>
+                    <input id="email" name="email" type="email" autocomplete="email">
+                    <p class="err"></p>
+                </div>
+                <div class="field">
+                    <label for="pesan">Pesan</label>
+                    <textarea id="pesan" name="pesan" rows="4"></textarea>
+                    <p class="err"></p>
+                </div>
+                <button class="btn" type="submit">Kirim pesan</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="wrap">
+        <span>&copy; <span th:text="${profile.nama()}">Nama</span>. Dibangun dengan Spring Boot dan Thymeleaf.</span>
+        <span class="api">Data halaman ini juga tersedia:
+            <a th:href="@{/api/profile}" target="_blank">/api/profile</a>
+            <a th:href="@{/api/skills}" target="_blank">/api/skills</a>
+            <a th:href="@{/api/projects}" target="_blank">/api/projects</a>
+        </span>
+    </div>
+</footer>
+
+<script>
+    // Menu di layar kecil
+    var burger = document.getElementById('burger');
+    var menu = document.getElementById('menu');
+    burger.addEventListener('click', function () {
+        var open = menu.classList.toggle('open');
+        burger.setAttribute('aria-expanded', open);
+    });
+    menu.addEventListener('click', function () { menu.classList.remove('open'); });
+
+    // Penggeser keahlian bergerak saat bagian ini terlihat
+    var skills = document.getElementById('keahlian');
+    if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (entries, obs) {
+            entries.forEach(function (en) {
+                if (en.isIntersecting) { skills.classList.add('on'); obs.disconnect(); }
+            });
+        }, {threshold: 0.3}).observe(skills);
+    } else {
+        skills.classList.add('on');
+    }
+
+    // Formulir kontak dengan pesan error per kolom
+    var form = document.getElementById('formKontak');
+    var box = document.getElementById('alertBox');
+
+    function tampil(jenis, teks) {
+        box.innerHTML = '<div class="status ' + jenis + '">' + teks + '</div>';
+    }
+
+    form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        box.innerHTML = '';
+        form.querySelectorAll('.is-invalid').forEach(function (el) { el.classList.remove('is-invalid'); });
+        form.querySelectorAll('.err').forEach(function (el) { el.textContent = ''; });
+        var data = Object.fromEntries(new FormData(form).entries());
+        try {
+            var res = await fetch('/api/contact', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(data)
+            });
+            var json = await res.json();
+            if (res.status === 201) {
+                tampil('ok', 'Pesan terkirim. Terima kasih!');
+                form.reset();
+            } else {
+                Object.entries(json.errors || {}).forEach(function (pair) {
+                    var input = form.elements[pair[0]];
+                    if (input) {
+                        input.classList.add('is-invalid');
+                        input.nextElementSibling.textContent = pair[1];
+                    }
+                });
+                tampil('bad', 'Pesan belum terkirim. Periksa kolom yang ditandai merah.');
+            }
+        } catch (err) {
+            tampil('bad', 'Pesan belum terkirim. Periksa koneksi, lalu coba lagi.');
+        }
+    });
+</script>
+</body>
+</html>
