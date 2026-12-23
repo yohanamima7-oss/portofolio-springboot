@@ -52,3 +52,14 @@ py -m httpie --print=HhBb DELETE localhost:8080/api/contact/999
 
 REM Hasil yang diharapkan:
 REM GET 200 | POST 201 | PUT 200 | DELETE 204 | id 999 atau id terhapus 404 | input kosong atau salah 400
+
+
+cara commit ke github :
+buka pom.xml
+lalu buka terminal klik new terminal
+lalu tulis :
+cd portofolio
+git status
+git add .
+git commit -m "CRUD lengkap skill, project, contact"
+git push
