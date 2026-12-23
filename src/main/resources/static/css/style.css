@@ -112,7 +112,6 @@ h1, h2, h3 { font-family: var(--head); line-height: 1.05; letter-spacing: -0.02e
 .frame p { font-size: 1rem; flex: 1; }
 .pills { display: flex; flex-wrap: wrap; gap: 8px; }
 .pills span { border: var(--line); border-radius: 999px; padding: 1px 12px; font-size: .85rem; font-weight: 500; background: #fff; }
-.frame .json { font-weight: 700; text-decoration: underline; text-decoration-color: var(--pink); text-decoration-thickness: 3px; text-underline-offset: 4px; }
 .hint { margin-top: 18px; font-size: .95rem; opacity: .75; }
 
 /* ===== Kontak ===== */

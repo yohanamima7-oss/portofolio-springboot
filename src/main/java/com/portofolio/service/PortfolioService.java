@@ -2,12 +2,11 @@ package com.portofolio.service;
 
 import com.portofolio.model.Education;
 import com.portofolio.model.Profile;
-import com.portofolio.model.Skill;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
-/** Data statis portofolio (profil, pendidikan, keahlian). */
+/** Data statis portofolio (profil, pendidikan). */
 @Service
 public class PortfolioService {
 
@@ -25,14 +24,6 @@ public class PortfolioService {
             new Education("Politeknik Kelapa Sawit Citra Widya Edukasi", "Teknologi Rekayasa Perangkat Lunak", "2025 - sekarang"),
             new Education("SMKN 1 Sampit", "Pemasaran", "Lulus 2023"));
 
-    private final List<Skill> skills = List.of(
-            new Skill("Desain Grafis", 60),
-            new Skill("Fotografi", 60),
-            new Skill("Cooking", 60),
-            new Skill("Membuat Database", 35),
-            new Skill("Membuat Editor", 35));
-
     public Profile getProfile() { return profile; }
     public List<Education> getEducations() { return educations; }
-    public List<Skill> getSkills() { return skills; }
 }
